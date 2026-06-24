@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /src/HotChocolateSortInputRepro.csproj (in 6.02 sec).
+ProcessArchitecture=X64
+Framework=.NET 10.0.9
+Building api-a through IRequestExecutorProvider
+Building api-b through IRequestExecutorProvider
+Both schemas built.
+
+exit=0

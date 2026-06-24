@@ -1,0 +1,33 @@
+  Determining projects to restore...
+  Restored /src/HotChocolateSortInputRepro.csproj (in 6.76 sec).
+ProcessArchitecture=X64
+Framework=.NET 10.0.9
+Building api-a through IRequestExecutorProvider
+Building api-b through IRequestExecutorProvider
+Unhandled exception. HotChocolate.SchemaException: For more details look at the `Errors` property.
+
+1. Unable to resolve type reference `SortInputType<CustomerDto> (Input)`. (HotChocolate.Types.ObjectTypeExtension)
+
+   at HotChocolate.Configuration.RegisteredType.GetType[T](TypeReference typeRef)
+   at HotChocolate.Types.SortingObjectFieldDescriptorExtensions.<>c__DisplayClass9_1.<UseSortingInternal>b__3(ITypeCompletionContext context, ArgumentConfiguration def)
+   at HotChocolate.Types.Descriptors.Configurations.OnCompleteTypeSystemConfigurationTask`1.<>c__DisplayClass0_0.<.ctor>b__0(ITypeCompletionContext c, ITypeSystemConfiguration d)
+   at HotChocolate.Types.Descriptors.Configurations.OnCompleteTypeSystemConfigurationTask.Configure(ITypeCompletionContext context)
+   at HotChocolate.Types.TypeSystemObject`1.ExecuteConfigurations(ITypeCompletionContext context, TConfiguration configuration, ApplyConfigurationOn on)
+   at HotChocolate.Types.TypeSystemObject`1.CompleteName(ITypeCompletionContext context)
+   at HotChocolate.Configuration.TypeInitializer.CompleteTypeName(RegisteredType registeredType)
+   at HotChocolate.Configuration.TypeInitializer.ProcessTypes(TypeDependencyFulfilled fulfilled, Func`2 action)
+   at HotChocolate.Configuration.TypeInitializer.CompleteNames()
+   at HotChocolate.Configuration.TypeInitializer.Initialize()
+   at HotChocolate.SchemaBuilder.Setup.InitializeTypes(SchemaBuilder builder, IDescriptorContext context, IReadOnlyList`1 types)
+   at HotChocolate.SchemaBuilder.Setup.Create(SchemaBuilder builder, LazySchema lazySchema, IDescriptorContext context)
+   at HotChocolate.SchemaBuilder.Create(IDescriptorContext context)
+   at HotChocolate.SchemaBuilder.HotChocolate.ISchemaBuilder.Create(IDescriptorContext context)
+   at HotChocolate.Execution.RequestExecutorManager.CreateSchemaAsync(ConfigurationContext context, RequestExecutorSetup setup, RequestExecutorOptions executorOptions, IServiceProvider schemaServices, TypeModuleChangeMonitor typeModuleChangeMonitor, CancellationToken cancellationToken)
+   at HotChocolate.Execution.RequestExecutorManager.CreateSchemaServicesAsync(ConfigurationContext context, RequestExecutorSetup setup, TypeModuleChangeMonitor typeModuleChangeMonitor, CancellationToken cancellationToken)
+   at HotChocolate.Execution.RequestExecutorManager.CreateRequestExecutorAsync(String schemaName, Boolean isInitialCreation, CancellationToken cancellationToken)
+   at HotChocolate.Execution.RequestExecutorManager.GetExecutorAsync(String schemaName, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in /src/Program.cs:line 21
+   at Program.<Main>$(String[] args) in /src/Program.cs:line 23
+   at Program.<Main>(String[] args)
+
+exit=134
